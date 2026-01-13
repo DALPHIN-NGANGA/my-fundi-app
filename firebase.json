@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"my-fundi-app","appId":"1:599539051096:android:96546faba4accca290782d","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"my-fundi-app","configurations":{"android":"1:599539051096:android:96546faba4accca290782d","ios":"1:599539051096:ios:cb9e100de504434690782d"}}}}}}

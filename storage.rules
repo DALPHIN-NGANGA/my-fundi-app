@@ -1,0 +1,14 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Portfolio images
+    // Path: portfolios/{userId}/{imageId}
+    match /portfolios/{userId}/{imageId} {
+      // Anyone can view
+      allow read: if true;
+      // Only the owner can upload/delete
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
