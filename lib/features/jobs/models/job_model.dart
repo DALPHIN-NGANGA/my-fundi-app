@@ -34,7 +34,8 @@ class JobRequest {
         orElse: () => JobStatus.pending,
       ),
       price: (map['price'] as num?)?.toDouble(),
-      scheduledTime: (map['scheduledTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      scheduledTime:
+          (map['scheduledTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
       createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );
   }

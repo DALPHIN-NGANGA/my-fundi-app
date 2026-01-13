@@ -53,9 +53,14 @@ class _ChatScreenState extends State<ChatScreen> {
                     final isMe = msg.senderId == user.uid;
 
                     return Align(
-                      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: isMe
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
                       child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 4,
+                        ),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: isMe ? Colors.green : Colors.grey[200],
@@ -66,7 +71,9 @@ class _ChatScreenState extends State<ChatScreen> {
                           children: [
                             Text(
                               msg.text,
-                              style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                              style: TextStyle(
+                                color: isMe ? Colors.white : Colors.black,
+                              ),
                             ),
                             const SizedBox(height: 4),
                             Text(
@@ -94,7 +101,9 @@ class _ChatScreenState extends State<ChatScreen> {
                     controller: _controller,
                     decoration: const InputDecoration(
                       hintText: 'Type a message...',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(24))),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(24)),
+                      ),
                     ),
                   ),
                 ),

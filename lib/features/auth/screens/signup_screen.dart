@@ -84,7 +84,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       prefixIcon: Icon(Icons.email_outlined),
                     ),
                     keyboardType: TextInputType.emailAddress,
-                    validator: (v) => !v!.contains('@') ? 'Invalid email' : null,
+                    validator: (v) =>
+                        !v!.contains('@') ? 'Invalid email' : null,
                   ),
                   const SizedBox(height: 16),
 
@@ -174,7 +175,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   ElevatedButton(
                     onPressed: isLoading ? null : _submit,
                     child: isLoading
-                        ? const CircularProgressIndicator(color: AppTheme.lightText)
+                        ? const CircularProgressIndicator(
+                            color: AppTheme.lightText,
+                          )
                         : const Text('SIGN UP'),
                   ),
                 ],

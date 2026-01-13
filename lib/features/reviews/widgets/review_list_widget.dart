@@ -13,35 +13,40 @@ class ReviewListWidget extends StatelessWidget {
     return StreamBuilder<List<Review>>(
       stream: RatingService().getReviews(fundiId),
       builder: (context, snapshot) {
-        if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
-        
+        if (!snapshot.hasData)
+          return const Center(child: CircularProgressIndicator());
+
         final reviews = snapshot.data!;
         if (reviews.isEmpty) {
           return const Padding(
             padding: EdgeInsets.all(16.0),
-            child: Text('No reviews yet. Be the first!', style: TextStyle(fontStyle: FontStyle.italic)),
+            child: Text(
+              'No reviews yet. Be the first!',
+              style: TextStyle(fontStyle: FontStyle.italic),
+            ),
           );
         }
 
         return ListView.separated(
-          shrinkWrap: true, // Important for nesting in scrolling views
+          shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: reviews.length,
           separatorBuilder: (_, __) => const Divider(),
           itemBuilder: (context, index) {
             final review = reviews[index];
             return ListTile(
-              title: Text(review.reviewerName, style: const TextStyle(fontWeight: FontWeight.bold)),
+              title: Text(
+                review.reviewerName,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 4),
                   RatingBarIndicator(
                     rating: review.rating,
-                    itemBuilder: (context, index) => const Icon(
-                      Icons.star,
-                      color: Colors.amber,
-                    ),
+                    itemBuilder: (context, index) =>
+                        const Icon(Icons.star, color: Colors.amber),
                     itemCount: 5,
                     itemSize: 14.0,
                     direction: Axis.horizontal,

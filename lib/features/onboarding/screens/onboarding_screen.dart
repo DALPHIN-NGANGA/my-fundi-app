@@ -35,12 +35,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   _OnboardingPage(
                     icon: Icons.handshake_outlined,
                     title: 'WELCOME TO\nMY FUNDI',
-                    subtitle: 'Your trusted connection to\nverified professionals.',
+                    subtitle:
+                        'Your trusted connection to\nverified professionals.',
                   ),
                   _OnboardingPage(
                     icon: Icons.location_on_outlined,
                     title: 'FIND EXPERTS\nNEAR YOU',
-                    subtitle: 'Plumbers, Electricians, Carpenters & more.\nFilter by skill and location.',
+                    subtitle:
+                        'Plumbers, Electricians, Carpenters & more.\nFilter by skill and location.',
                   ),
                   _OnboardingPage(
                     icon: Icons.request_quote_outlined,
@@ -133,11 +135,7 @@ class _OnboardingPage extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(color: AppTheme.accentGreen, width: 3),
             ),
-            child: Icon(
-              icon,
-              size: 120,
-              color: AppTheme.accentGreen,
-            ),
+            child: Icon(icon, size: 120, color: AppTheme.accentGreen),
           ),
           const SizedBox(height: 48),
           Text(

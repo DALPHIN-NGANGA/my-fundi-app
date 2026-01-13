@@ -26,7 +26,9 @@ class NotificationService {
       debugPrint('Message data: ${message.data}');
 
       if (message.notification != null) {
-        debugPrint('Message also contained a notification: ${message.notification}');
+        debugPrint(
+          'Message also contained a notification: ${message.notification}',
+        );
         // In a real app, show a local notification here using flutter_local_notifications
       }
     });
@@ -41,7 +43,7 @@ class NotificationService {
         });
         debugPrint('FCM Token stored: $token');
       }
-      
+
       // Monitor token refresh
       _firebaseMessaging.onTokenRefresh.listen((newToken) async {
         await _firestore.collection('users').doc(userId).update({

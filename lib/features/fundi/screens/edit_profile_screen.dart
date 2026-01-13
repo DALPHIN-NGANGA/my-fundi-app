@@ -20,7 +20,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _fundiService = FundiService();
   final _storageService = StorageService();
   final _picker = ImagePicker();
-  
+
   // Controllers
   final _locationController = TextEditingController();
   final _skillController = TextEditingController();
@@ -28,7 +28,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _instagramController = TextEditingController();
   final _facebookController = TextEditingController();
   final _linkedinController = TextEditingController();
-  
+
   // State
   List<String> _skills = [];
   List<String> _portfolioUrls = [];
@@ -36,7 +36,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   List<String> _certificateUrls = [];
   FundiProfile? _existingProfile;
   String _selectedCategory = 'General';
-  
+
   final List<String> _categories = [
     'General',
     'Plumbing',
@@ -48,7 +48,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     'Masonry',
     'Welding',
     'Mechanic',
-    'Other'
+    'Other',
   ];
   bool _isAvailable = true;
   bool _isLoading = false;
@@ -66,14 +66,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (user == null) return;
 
     try {
-      final XFile? file = isVideo 
+      final XFile? file = isVideo
           ? await _picker.pickVideo(source: ImageSource.gallery)
           : await _picker.pickImage(source: ImageSource.gallery);
-      
+
       if (file == null) return;
 
       setState(() => _isUploading = true);
-      
+
       final url = await _storageService.uploadPortfolioMedia(
         userId: user.uid,
         file: File(file.path),
@@ -87,8 +87,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           _portfolioUrls.add(url);
         }
       });
-      
-      UIHelpers.showSuccess(context, isVideo ? 'Video uploaded!' : 'Image uploaded!');
+
+      UIHelpers.showSuccess(
+        context,
+        isVideo ? 'Video uploaded!' : 'Image uploaded!',
+      );
     } catch (e) {
       UIHelpers.showError(context, 'Upload failed: $e');
     } finally {
@@ -97,10 +100,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   void _removeImage(String url) async {
-     setState(() {
-       _portfolioUrls.remove(url);
-     });
-     // Optional: Delete from storage? For MVP keeping it simple.
+    setState(() {
+      _portfolioUrls.remove(url);
+    });
+    // Optional: Delete from storage? For MVP keeping it simple.
   }
 
   Future<void> _loadProfile() async {
@@ -133,7 +136,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   Future<void> _saveProfile() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     final user = context.read<AuthProvider>().user;
     if (user == null) return;
 
@@ -147,7 +150,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         category: _selectedCategory, // New field
         isAvailable: _isAvailable,
         // Preserve existing fields if loaded, else defaults
-        rating: _existingProfile?.rating ?? 0.0, 
+        rating: _existingProfile?.rating ?? 0.0,
         reviewCount: _existingProfile?.reviewCount ?? 0,
         portfolioUrls: _portfolioUrls,
         videoUrls: _videoUrls,
@@ -162,7 +165,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       );
 
       await _fundiService.createOrUpdateProfile(profile);
-      
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Profile saved successfully!')),
@@ -170,9 +173,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error saving profile: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error saving profile: $e')));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -205,7 +208,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (image == null) return;
 
       setState(() => _isUploading = true);
-      
+
       final url = await _storageService.uploadPortfolioMedia(
         userId: user.uid,
         file: File(image.path),
@@ -215,7 +218,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       setState(() {
         _certificateUrls.add(url);
       });
-      
+
       UIHelpers.showSuccess(context, 'Certificate uploaded!');
     } catch (e) {
       UIHelpers.showError(context, 'Upload failed: $e');
@@ -246,7 +249,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 onChanged: (val) => setState(() => _isAvailable = val),
               ),
               const Divider(),
-              
+
               // Location
               TextFormField(
                 controller: _locationController,
@@ -258,7 +261,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 validator: (v) => v!.isEmpty ? 'Location required' : null,
               ),
               const SizedBox(height: 16),
-              
+
               // Category Dropdown
               DropdownButtonFormField<String>(
                 value: _selectedCategory,
@@ -266,7 +269,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   labelText: 'Category',
                   prefixIcon: Icon(Icons.category),
                 ),
-                items: _categories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+                items: _categories
+                    .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                    .toList(),
                 onChanged: (val) => setState(() => _selectedCategory = val!),
               ),
               const SizedBox(height: 16),
@@ -303,7 +308,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ],
               ),
               const SizedBox(height: 8),
-              
+
               // Skills Chips
               Wrap(
                 spacing: 8,
@@ -318,12 +323,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Portfolio Photos', style: TextStyle(fontWeight: FontWeight.bold)),
+                  const Text(
+                    'Portfolio Photos',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                   TextButton.icon(
-                    onPressed: _isUploading ? null : () => _pickAndUploadMedia(isVideo: false),
-                    icon: _isUploading 
-                      ? const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2)) 
-                      : const Icon(Icons.add_a_photo),
+                    onPressed: _isUploading
+                        ? null
+                        : () => _pickAndUploadMedia(isVideo: false),
+                    icon: _isUploading
+                        ? const SizedBox(
+                            width: 12,
+                            height: 12,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.add_a_photo),
                     label: const Text('Add Photo'),
                   ),
                 ],
@@ -341,7 +355,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8),
-                            child: Image.network(url, width: 100, height: 100, fit: BoxFit.cover),
+                            child: Image.network(
+                              url,
+                              width: 100,
+                              height: 100,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                           Positioned(
                             top: 0,
@@ -356,24 +375,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     },
                   ),
                 ),
-              ),
               const SizedBox(height: 24),
 
               // Videos Section
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Video Portfolio', style: TextStyle(fontWeight: FontWeight.bold)),
+                  const Text(
+                    'Video Portfolio',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                   TextButton.icon(
-                    onPressed: _isUploading ? null : () => _pickAndUploadMedia(isVideo: true),
-                    icon: _isUploading 
-                      ? const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2)) 
-                      : const Icon(Icons.videocam),
+                    onPressed: _isUploading
+                        ? null
+                        : () => _pickAndUploadMedia(isVideo: true),
+                    icon: _isUploading
+                        ? const SizedBox(
+                            width: 12,
+                            height: 12,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.videocam),
                     label: const Text('Add Video'),
                   ),
                 ],
               ),
-               if (_videoUrls.isNotEmpty)
+              if (_videoUrls.isNotEmpty)
                 SizedBox(
                   height: 120,
                   child: ListView.separated(
@@ -391,14 +418,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               color: Colors.black12,
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Center(child: Icon(Icons.play_circle_fill, size: 40, color: Colors.white)),
+                            child: const Center(
+                              child: Icon(
+                                Icons.play_circle_fill,
+                                size: 40,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                           Positioned(
                             top: 0,
                             right: 0,
                             child: IconButton(
                               icon: const Icon(Icons.cancel, color: Colors.red),
-                              onPressed: () => setState(() => _videoUrls.remove(url)),
+                              onPressed: () =>
+                                  setState(() => _videoUrls.remove(url)),
                             ),
                           ),
                         ],
@@ -409,13 +443,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               const SizedBox(height: 32),
 
               // Social Media Links
-              const Text('Social Media (Optional)', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              const Text(
+                'Social Media (Optional)',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _instagramController,
                 decoration: const InputDecoration(
                   labelText: 'Instagram Username',
-                  prefixIcon: Icon(Icons.baby_changing_station), // Placeholder icon
+                  prefixIcon: Icon(
+                    Icons.baby_changing_station,
+                  ), // Placeholder icon
                 ),
               ),
               const SizedBox(height: 8),
@@ -436,48 +475,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Certificates Section (Verification)
-               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text('Verification Documents', style: TextStyle(fontWeight: FontWeight.bold)),
-                  TextButton.icon(
-                    onPressed: _isUploading ? null : _uploadCertificate,
-                    icon: _isUploading 
-                      ? const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2)) 
-                      : const Icon(Icons.upload_file),
-                    label: const Text('Add Certificate'),
-                  ),
-                ],
-              ),
-               if (_certificateUrls.isNotEmpty)
-                SizedBox(
-                  height: 120,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: _certificateUrls.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 8),
-                    itemBuilder: (context, index) {
-                      final url = _certificateUrls[index];
-                      return Stack(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.network(url, width: 100, height: 100, fit: BoxFit.cover),
-                          ),
-                          Positioned(
-                            top: 0,
-                            right: 0,
-                            child: IconButton(
-                              icon: const Icon(Icons.cancel, color: Colors.red),
-                              onPressed: () => setState(() => _certificateUrls.remove(url)),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
               const SizedBox(height: 32),
 
               // Save Button

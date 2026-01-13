@@ -7,7 +7,7 @@ import 'package:my_fundi/core/models/user_model.dart';
 class AuthProvider extends ChangeNotifier {
   final AuthService _authService = AuthService();
   final UserService _userService = UserService();
-  
+
   User? _user;
   UserModel? _userModel;
   bool _isLoading = false;
@@ -22,7 +22,7 @@ class AuthProvider extends ChangeNotifier {
       if (user != null) {
         // Fetch user profile
         try {
-           _userModel = await _userService.getUser(user.uid);
+          _userModel = await _userService.getUser(user.uid);
         } catch (e) {
           debugPrint('Error fetching user model: $e');
         }
@@ -42,7 +42,12 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> signUp(String email, String password, String name, String role) async {
+  Future<void> signUp(
+    String email,
+    String password,
+    String name,
+    String role,
+  ) async {
     _setLoading(true);
     try {
       await _authService.signUpWithEmail(

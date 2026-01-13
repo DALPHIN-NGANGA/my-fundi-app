@@ -11,7 +11,7 @@ import 'features/auth/screens/signup_screen.dart';
 import 'features/fundi/screens/edit_profile_screen.dart';
 import 'features/fundi/screens/fundi_detail_screen.dart';
 import 'features/jobs/screens/booking_screen.dart';
-import 'package:my_fundi/features/reviews/screens/leave_review_screen.dart';
+import 'package:my_fundi/features/reviews/screens/add_review_screen.dart';
 import 'package:my_fundi/features/profile/screens/profile_screen.dart';
 import 'package:my_fundi/features/profile/screens/edit_user_profile_screen.dart';
 import 'features/onboarding/screens/onboarding_screen.dart';
@@ -24,9 +24,7 @@ import 'package:my_fundi/features/profile/screens/saved_fundis_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(
     MultiProvider(
       providers: [
@@ -51,9 +49,15 @@ class MyApp extends StatelessWidget {
       initialLocation: '/',
       routes: [
         GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
-        GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
-        GoRoute(path: '/signup', builder: (context, state) => const SignupScreen()),
-        
+        GoRoute(
+          path: '/login',
+          builder: (context, state) => const LoginScreen(),
+        ),
+        GoRoute(
+          path: '/signup',
+          builder: (context, state) => const SignupScreen(),
+        ),
+
         GoRoute(
           path: '/profile',
           builder: (context, state) => const ProfileScreen(),
@@ -62,28 +66,56 @@ class MyApp extends StatelessWidget {
               path: 'edit',
               builder: (context, state) => const EditUserProfileScreen(),
             ),
-             GoRoute(
+            GoRoute(
               path: 'saved',
               builder: (context, state) => const SavedFundisScreen(),
             ),
           ],
         ),
-        
-        GoRoute(path: '/fundi/:id', builder: (context, state) => FundiDetailScreen(fundiId: state.pathParameters['id']!)),
-        GoRoute(path: '/fundi-profile/edit', builder: (context, state) => const EditProfileScreen()),
-        GoRoute(path: '/chats', builder: (context, state) => const ChatListScreen()),
-        GoRoute(path: '/chat/:id', builder: (context, state) => ChatScreen(chatId: state.pathParameters['id']!)),
-        GoRoute(path: '/book/:fundiId', builder: (context, state) => BookingScreen(fundiId: state.pathParameters['fundiId']!)),
-        GoRoute(path: '/add-review/:fundiId', builder: (context, state) => AddReviewScreen(fundiId: state.pathParameters['fundiId']!)),
-        GoRoute(path: '/onboarding', builder: (context, state) => const OnboardingScreen()),
+
+        GoRoute(
+          path: '/fundi/:id',
+          builder: (context, state) =>
+              FundiDetailScreen(fundiId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/fundi-profile/edit',
+          builder: (context, state) => const EditProfileScreen(),
+        ),
+        GoRoute(
+          path: '/chats',
+          builder: (context, state) => const ChatListScreen(),
+        ),
+        GoRoute(
+          path: '/chat/:id',
+          builder: (context, state) =>
+              ChatScreen(chatId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/book/:fundiId',
+          builder: (context, state) =>
+              BookingScreen(fundiId: state.pathParameters['fundiId']!),
+        ),
+        GoRoute(
+          path: '/add-review/:fundiId',
+          builder: (context, state) =>
+              AddReviewScreen(fundiId: state.pathParameters['fundiId']!),
+        ),
+        GoRoute(
+          path: '/onboarding',
+          builder: (context, state) => const OnboardingScreen(),
+        ),
       ],
       redirect: (context, state) async {
         final isLoggedIn = authProvider.user != null;
-        final isAuthRoute = state.uri.toString() == '/login' || state.uri.toString() == '/signup';
+        final isAuthRoute =
+            state.uri.toString() == '/login' ||
+            state.uri.toString() == '/signup';
         final isOnboarding = state.uri.toString() == '/onboarding';
 
         final prefs = await SharedPreferences.getInstance();
-        final onboardingComplete = prefs.getBool('onboarding_complete') ?? false;
+        final onboardingComplete =
+            prefs.getBool('onboarding_complete') ?? false;
 
         if (!onboardingComplete && !isOnboarding) return '/onboarding';
         if (!isLoggedIn && !isAuthRoute && !isOnboarding) return '/login';

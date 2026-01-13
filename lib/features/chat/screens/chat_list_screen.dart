@@ -22,7 +22,8 @@ class ChatListScreen extends StatelessWidget {
       body: StreamBuilder<List<Chat>>(
         stream: chatService.getUserChats(user.uid),
         builder: (context, snapshot) {
-          if (snapshot.hasError) return Center(child: Text('Error: ${snapshot.error}'));
+          if (snapshot.hasError)
+            return Center(child: Text('Error: ${snapshot.error}'));
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
@@ -33,7 +34,8 @@ class ChatListScreen extends StatelessWidget {
             return const EmptyStateWidget(
               icon: Icons.chat_bubble_outline,
               title: 'No Chats Yet',
-              subtitle: 'Start a conversation with a Fundi to ask questions or book a job.',
+              subtitle:
+                  'Start a conversation with a Fundi to ask questions or book a job.',
             );
           }
 

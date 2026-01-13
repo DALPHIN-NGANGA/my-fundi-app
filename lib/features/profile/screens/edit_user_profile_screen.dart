@@ -30,25 +30,27 @@ class _EditUserProfileScreenState extends State<EditUserProfileScreen> {
 
   Future<void> _saveProfile() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     setState(() => _isLoading = true);
-    
+
     try {
       final user = context.read<AuthProvider>().user;
       if (user == null) return;
 
       // Update in Firestore
-      await FirebaseFirestore.instance.collection('users').doc(user.uid).update({
-        'name': _nameController.text.trim(),
-        'phone': _phoneController.text.trim(),
-      });
+      await FirebaseFirestore.instance.collection('users').doc(user.uid).update(
+        {
+          'name': _nameController.text.trim(),
+          'phone': _phoneController.text.trim(),
+        },
+      );
 
       // Force refresh user data
       // In a real app, we might want a method in AuthProvider to refresh user model
       // But since AuthProvider listens to authStateChanges, it might not auto-refresh firestore data unless we trigger it.
       // For now we trust Firestore realtime updates if we were listening to a stream, but we are doing one-time fetch in AuthProvider (based on code I saw).
       // Let's assume we need to notify the user.
-      
+
       if (mounted) {
         UIHelpers.showSuccess(context, 'Profile updated successfully');
         Navigator.pop(context);
@@ -95,9 +97,15 @@ class _EditUserProfileScreenState extends State<EditUserProfileScreen> {
                     backgroundColor: AppTheme.accentGreen,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
-                  child: _isLoading 
-                    ? const CircularProgressIndicator(color: Colors.white) 
-                    : const Text('SAVE CHANGES', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: _isLoading
+                      ? const CircularProgressIndicator(color: Colors.white)
+                      : const Text(
+                          'SAVE CHANGES',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                 ),
               ),
             ],

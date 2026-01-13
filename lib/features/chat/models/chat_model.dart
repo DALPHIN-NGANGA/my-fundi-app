@@ -20,7 +20,8 @@ class Chat {
       chatId: id,
       participants: List<String>.from(map['participants'] ?? []),
       lastMessage: map['lastMessage'] as String? ?? '',
-      lastMessageTime: (map['lastMessageTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      lastMessageTime:
+          (map['lastMessageTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
       metaData: map['metaData'] as Map<String, dynamic>?,
     );
   }

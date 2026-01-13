@@ -20,8 +20,11 @@ class JobService {
         .where('clientId', isEqualTo: clientId)
         .orderBy('createdAt', descending: true)
         .snapshots()
-        .map((snapshot) =>
-            snapshot.docs.map((doc) => JobRequest.fromMap(doc.data(), doc.id)).toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => JobRequest.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   Stream<List<JobRequest>> getJobsForFundi(String fundiId) {
@@ -30,8 +33,11 @@ class JobService {
         .where('fundiId', isEqualTo: fundiId)
         .orderBy('createdAt', descending: true)
         .snapshots()
-        .map((snapshot) =>
-            snapshot.docs.map((doc) => JobRequest.fromMap(doc.data(), doc.id)).toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => JobRequest.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   Future<void> updateJobStatus(String jobId, JobStatus status) async {

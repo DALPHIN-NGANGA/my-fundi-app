@@ -42,17 +42,14 @@ class _FundiDetailScreenState extends State<FundiDetailScreen> {
 
   Future<void> _toggleFavorite() async {
     final user = context.read<AuthProvider>().user;
-    if (user == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please sign in to save favorites')));
-      return;
-    }
-    
+    if (user == null) return;
+
     setState(() => _isFavorite = !_isFavorite);
     try {
       await _userService.toggleFavorite(user.uid, widget.fundiId);
     } catch (e) {
       // Revert if failed
-      setState(() => _isFavorite = !_isFavorite);
+      if (mounted) setState(() => _isFavorite = !_isFavorite);
     }
   }
 
@@ -71,7 +68,7 @@ class _FundiDetailScreenState extends State<FundiDetailScreen> {
         await launchUrl(uri);
       }
     } else {
-       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No phone number available')));
+       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No phone number available')));
     }
   }
 
@@ -154,49 +151,54 @@ class _FundiDetailScreenState extends State<FundiDetailScreen> {
                     ],
                   ),
                   const SizedBox(height: 8),
-
+                  
                   // Location
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.location_on, size: 16, color: Colors.grey),
+                      const Icon(Icons.location_on, color: Colors.grey, size: 16),
                       const SizedBox(width: 4),
-                      Text(
-                        p.location,
-                        style: const TextStyle(color: Colors.grey),
-                      ),
+                      Text(p.location, style: const TextStyle(color: Colors.grey)),
                     ],
                   ),
                   const SizedBox(height: 16),
 
-                  // Rating
-                  if (p.reviewCount > 0)
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: AppTheme.accentGreen,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+                  // Stats row
+                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Column(
                         children: [
-                          const Icon(Icons.star, color: Colors.yellow, size: 20),
-                          const SizedBox(width: 4),
-                          Text(
-                            '${p.rating.toStringAsFixed(1)} (${p.reviewCount} reviews)',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          Row(
+                            children: [
+                              const Icon(Icons.star, color: Colors.amber, size: 20),
+                              const SizedBox(width: 4),
+                              Text(p.rating.toStringAsFixed(1), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.lightText)),
+                            ],
                           ),
+                          Text('${p.reviewCount} Reviews', style: const TextStyle(color: Colors.grey)),
                         ],
                       ),
+                      Container(height: 30, width: 1, color: Colors.grey),
+                      Column(
+                        children: [
+                          Text(p.isAvailable ? 'Available' : 'Busy', 
+                            style: TextStyle(
+                              fontSize: 18, 
+                              fontWeight: FontWeight.bold, 
+                              color: p.isAvailable ? Colors.green : Colors.red
+                            )
+                          ),
+                          const Text('Status', style: TextStyle(color: Colors.grey)),
                         ],
                       ),
-                    ),
-                    
+                    ],
+                  ),
+
                   const SizedBox(height: 16),
                   
-                  // Social Media
-                  if (p.socialLinks.isNotEmpty)
-                    Row(
+                  // Social Icons
+                   Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (p.socialLinks['instagram']?.isNotEmpty ?? false)
@@ -332,8 +334,6 @@ class _FundiDetailScreenState extends State<FundiDetailScreen> {
                     ),
                   ],
                 ),
-              ),
-
               ),
 
             // Certificates Section

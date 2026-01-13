@@ -54,7 +54,8 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _FundiDashboard extends StatelessWidget {
-  final dynamic userModel; // Using dynamic because UserModel might be null or simplified in imports
+  final dynamic
+  userModel; // Using dynamic because UserModel might be null or simplified in imports
 
   const _FundiDashboard({required this.userModel});
 
@@ -108,14 +109,20 @@ class _FundiDashboard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppTheme.secondaryDark,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppTheme.accentGreen.withOpacity(0.3)),
+                  border: Border.all(
+                    color: AppTheme.accentGreen.withOpacity(0.3),
+                  ),
                 ),
                 child: Row(
                   children: [
                     const CircleAvatar(
                       radius: 35,
                       backgroundColor: AppTheme.accentGreen,
-                      child: Icon(Icons.engineering, size: 35, color: AppTheme.lightText),
+                      child: Icon(
+                        Icons.engineering,
+                        size: 35,
+                        color: AppTheme.lightText,
+                      ),
                     ),
                     const SizedBox(width: 20),
                     Expanded(
@@ -138,10 +145,16 @@ class _FundiDashboard extends StatelessWidget {
                           ElevatedButton(
                             onPressed: () => context.push('/edit-profile'),
                             style: ElevatedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 8,
+                              ),
                               minimumSize: Size.zero,
                             ),
-                            child: const Text('EDIT PROFILE', style: TextStyle(fontSize: 12)),
+                            child: const Text(
+                              'EDIT PROFILE',
+                              style: TextStyle(fontSize: 12),
+                            ),
                           ),
                         ],
                       ),

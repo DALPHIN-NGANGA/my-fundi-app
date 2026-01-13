@@ -80,7 +80,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       prefixIcon: Icon(Icons.email_outlined),
                     ),
                     keyboardType: TextInputType.emailAddress,
-                    validator: (v) => !v!.contains('@') ? 'Invalid email' : null,
+                    validator: (v) =>
+                        !v!.contains('@') ? 'Invalid email' : null,
                   ),
                   const SizedBox(height: 16),
 
@@ -105,7 +106,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           ? const SizedBox(
                               height: 20,
                               width: 20,
-                              child: CircularProgressIndicator(color: AppTheme.lightText),
+                              child: CircularProgressIndicator(
+                                color: AppTheme.lightText,
+                              ),
                             )
                           : const Text('CONTINUE'),
                     ),
@@ -118,7 +121,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Text(
                         "Don't have an account? ",
-                        style: TextStyle(color: AppTheme.lightText.withOpacity(0.7)),
+                        style: TextStyle(
+                          color: AppTheme.lightText.withOpacity(0.7),
+                        ),
                       ),
                       TextButton(
                         onPressed: () => context.push('/signup'),

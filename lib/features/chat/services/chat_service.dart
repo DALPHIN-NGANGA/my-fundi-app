@@ -37,8 +37,11 @@ class ChatService {
         .where('participants', arrayContains: userId)
         .orderBy('lastMessageTime', descending: true)
         .snapshots()
-        .map((snapshot) =>
-            snapshot.docs.map((doc) => Chat.fromMap(doc.data(), doc.id)).toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => Chat.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   Stream<List<Message>> getMessages(String chatId) {
@@ -48,13 +51,16 @@ class ChatService {
         .collection('messages')
         .orderBy('timestamp', descending: true)
         .snapshots()
-        .map((snapshot) =>
-            snapshot.docs.map((doc) => Message.fromMap(doc.data(), doc.id)).toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => Message.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   Future<void> sendMessage(String chatId, String senderId, String text) async {
     if (text.trim().isEmpty) return;
-    
+
     final messageData = {
       'senderId': senderId,
       'text': text.trim(),

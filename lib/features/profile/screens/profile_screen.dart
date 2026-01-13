@@ -25,7 +25,7 @@ class ProfileScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {
-               // Settings if needed
+              // Settings if needed
             },
           ),
         ],
@@ -43,11 +43,15 @@ class ProfileScreen extends StatelessWidget {
               // TODO: Load user image if available
             ),
             const SizedBox(height: 16),
-            
+
             // Name & Email
             Text(
               userModel.name,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.lightText),
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.lightText,
+              ),
             ),
             const SizedBox(height: 4),
             Text(
@@ -64,19 +68,32 @@ class ProfileScreen extends StatelessWidget {
               ),
               child: Text(
                 userModel.role.toUpperCase(),
-                style: const TextStyle(fontSize: 12, color: AppTheme.accentGreen, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppTheme.accentGreen,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-            
+
             const SizedBox(height: 32),
-            
+
             // Menu Options
             ListTile(
-              leading: Icon(Icons.brightness_6, color: Theme.of(context).iconTheme.color),
-              title: Text('Dark Mode', style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color)),
+              leading: Icon(
+                Icons.brightness_6,
+                color: Theme.of(context).iconTheme.color,
+              ),
+              title: Text(
+                'Dark Mode',
+                style: TextStyle(
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                ),
+              ),
               trailing: Switch(
                 value: context.watch<ThemeProvider>().isDarkMode,
-                onChanged: (val) => context.read<ThemeProvider>().toggleTheme(val),
+                onChanged: (val) =>
+                    context.read<ThemeProvider>().toggleTheme(val),
                 activeColor: AppTheme.accentGreen,
               ),
             ),
@@ -84,43 +101,83 @@ class ProfileScreen extends StatelessWidget {
 
             ListTile(
               leading: Icon(Icons.favorite, color: Colors.redAccent),
-              title: Text('Saved Fundis', style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color)),
-              trailing: Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+              title: Text(
+                'Saved Fundis',
+                style: TextStyle(
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                ),
+              ),
+              trailing: Icon(
+                Icons.arrow_forward_ios,
+                size: 16,
+                color: Colors.grey,
+              ),
               onTap: () => context.push('/profile/saved'),
             ),
             const Divider(color: Colors.black12),
 
             ListTile(
-              leading: Icon(Icons.edit, color: Theme.of(context).iconTheme.color),
-              title: Text('Edit Personal Info', style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color)),
-              trailing: Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+              leading: Icon(
+                Icons.edit,
+                color: Theme.of(context).iconTheme.color,
+              ),
+              title: Text(
+                'Edit Personal Info',
+                style: TextStyle(
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                ),
+              ),
+              trailing: Icon(
+                Icons.arrow_forward_ios,
+                size: 16,
+                color: Colors.grey,
+              ),
               onTap: () => context.push('/profile/edit'),
             ),
             const Divider(color: Colors.black12),
-            
+
             if (userModel.isFundi) ...[
               const SizedBox(height: 8),
               ListTile(
                 leading: const Icon(Icons.work, color: AppTheme.lightText),
-                title: const Text('Edit Fundi Profile', style: TextStyle(color: AppTheme.lightText)),
-                subtitle: const Text('Manage skills, portfolio, and saved details', style: TextStyle(color: Colors.grey, fontSize: 12)),
-                trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+                title: const Text(
+                  'Edit Fundi Profile',
+                  style: TextStyle(color: AppTheme.lightText),
+                ),
+                subtitle: const Text(
+                  'Manage skills, portfolio, and saved details',
+                  style: TextStyle(color: Colors.grey, fontSize: 12),
+                ),
+                trailing: const Icon(
+                  Icons.arrow_forward_ios,
+                  size: 16,
+                  color: Colors.grey,
+                ),
                 onTap: () => context.push('/fundi-profile/edit'),
-              ), 
+              ),
               const Divider(color: Colors.white10),
             ],
 
             const SizedBox(height: 8),
             ListTile(
               leading: const Icon(Icons.logout, color: Colors.redAccent),
-              title: const Text('Sign Out', style: TextStyle(color: Colors.redAccent)),
+              title: const Text(
+                'Sign Out',
+                style: TextStyle(color: Colors.redAccent),
+              ),
               onTap: () async {
                 final confirm = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
                     backgroundColor: AppTheme.secondaryDark,
-                    title: const Text('Sign Out?', style: TextStyle(color: AppTheme.lightText)),
-                    content: const Text('Are you sure you want to sign out?', style: TextStyle(color: AppTheme.lightText)),
+                    title: const Text(
+                      'Sign Out?',
+                      style: TextStyle(color: AppTheme.lightText),
+                    ),
+                    content: const Text(
+                      'Are you sure you want to sign out?',
+                      style: TextStyle(color: AppTheme.lightText),
+                    ),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
@@ -128,12 +185,15 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('Sign Out', style: TextStyle(color: Colors.red)),
+                        child: const Text(
+                          'Sign Out',
+                          style: TextStyle(color: Colors.red),
+                        ),
                       ),
                     ],
                   ),
                 );
-                
+
                 if (confirm == true) {
                   await context.read<AuthProvider>().signOut();
                   // Router should handle redirect based on auth state

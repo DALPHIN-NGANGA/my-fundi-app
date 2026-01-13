@@ -25,8 +25,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('MY', style: TextStyle(fontSize: 12, color: AppTheme.accentGreen)),
-            Text('Home Hub', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            Text(
+              'MY',
+              style: TextStyle(fontSize: 12, color: AppTheme.accentGreen),
+            ),
+            Text(
+              'Home Hub',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
           ],
         ),
         actions: [
@@ -121,11 +127,17 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
 
                 // Filter
                 if (_filterSkill != null) {
-                  fundis = fundis.where((f) => f.skills.contains(_filterSkill)).toList();
+                  fundis = fundis
+                      .where((f) => f.skills.contains(_filterSkill))
+                      .toList();
                 }
                 if (_searchLocation.isNotEmpty) {
                   fundis = fundis
-                      .where((f) => f.location.toLowerCase().contains(_searchLocation.toLowerCase()))
+                      .where(
+                        (f) => f.location.toLowerCase().contains(
+                          _searchLocation.toLowerCase(),
+                        ),
+                      )
                       .toList();
                 }
 
@@ -164,14 +176,21 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                                 const CircleAvatar(
                                   radius: 40,
                                   backgroundColor: AppTheme.accentGreen,
-                                  child: Icon(Icons.person, size: 40, color: AppTheme.lightText),
+                                  child: Icon(
+                                    Icons.person,
+                                    size: 40,
+                                    color: AppTheme.lightText,
+                                  ),
                                 ),
                                 if (fundi.reviewCount > 0)
                                   Positioned(
                                     bottom: 0,
                                     right: 0,
                                     child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                        vertical: 2,
+                                      ),
                                       decoration: BoxDecoration(
                                         color: AppTheme.accentGreen,
                                         borderRadius: BorderRadius.circular(8),
@@ -179,11 +198,18 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.star, size: 12, color: Colors.yellow),
+                                          const Icon(
+                                            Icons.star,
+                                            size: 12,
+                                            color: Colors.yellow,
+                                          ),
                                           const SizedBox(width: 2),
                                           Text(
                                             fundi.rating.toStringAsFixed(1),
-                                            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+                                            style: const TextStyle(
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -193,14 +219,22 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              fundi.skills.isNotEmpty ? fundi.skills.first : 'Professional',
-                              style: const TextStyle(fontSize: 12, color: Colors.grey),
+                              fundi.skills.isNotEmpty
+                                  ? fundi.skills.first
+                                  : 'Professional',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                             Text(
                               fundi.location,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),

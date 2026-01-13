@@ -16,13 +16,17 @@ class UserService {
     }
     return null;
   }
-  
+
   Future<void> updateUser(UserModel user) async {
     await _firestore.collection('users').doc(user.uid).update(user.toMap());
   }
 
   Future<void> toggleFavorite(String userId, String fundiId) async {
-    final ref = _firestore.collection('users').doc(userId).collection('favorites').doc(fundiId);
+    final ref = _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('favorites')
+        .doc(fundiId);
     final doc = await ref.get();
     if (doc.exists) {
       await ref.delete();
@@ -32,12 +36,21 @@ class UserService {
   }
 
   Future<bool> isFavorite(String userId, String fundiId) async {
-    final doc = await _firestore.collection('users').doc(userId).collection('favorites').doc(fundiId).get();
+    final doc = await _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('favorites')
+        .doc(fundiId)
+        .get();
     return doc.exists;
   }
 
   Future<List<String>> getFavoriteFundiIds(String userId) async {
-    final snapshot = await _firestore.collection('users').doc(userId).collection('favorites').get();
+    final snapshot = await _firestore
+        .collection('users')
+        .doc(userId)
+        .collection('favorites')
+        .get();
     return snapshot.docs.map((doc) => doc.id).toList();
   }
 }

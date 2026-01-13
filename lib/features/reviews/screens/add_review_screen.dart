@@ -25,7 +25,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
   Future<void> _submitReview() async {
     final user = context.read<AuthProvider>().user;
     final userModel = context.read<AuthProvider>().userModel;
-    
+
     if (user == null || userModel == null) return;
 
     if (_commentController.text.trim().isEmpty) {
@@ -81,10 +81,8 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
               allowHalfRating: true,
               itemCount: 5,
               itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
-              itemBuilder: (context, _) => const Icon(
-                Icons.star,
-                color: Colors.amber,
-              ),
+              itemBuilder: (context, _) =>
+                  const Icon(Icons.star, color: Colors.amber),
               onRatingUpdate: (rating) {
                 setState(() => _rating = rating);
               },
@@ -94,7 +92,8 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
               controller: _commentController,
               maxLines: 4,
               decoration: const InputDecoration(
-                hintText: 'Share details of your own experience with this professional...',
+                hintText:
+                    'Share details of your own experience with this professional...',
                 border: OutlineInputBorder(),
                 labelText: 'Comment',
               ),

@@ -2,7 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:my_fundi/core/models/user_model.dart';
 
-
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -37,9 +36,10 @@ class AuthService {
         role: role,
         // createdAt: DateTime.now(), // We want server timestamp
       );
-      
+
       final userData = newUser.toMap();
-      userData['createdAt'] = FieldValue.serverTimestamp(); // Override with server timestamp
+      userData['createdAt'] =
+          FieldValue.serverTimestamp(); // Override with server timestamp
 
       await _firestore.collection('users').doc(cred.user!.uid).set(userData);
     }

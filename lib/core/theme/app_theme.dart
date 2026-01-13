@@ -13,7 +13,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: primaryDark,
-      
+
       colorScheme: ColorScheme.dark(
         primary: accentGreen,
         secondary: accentGreen,
@@ -35,14 +35,32 @@ class AppTheme {
       ),
 
       textTheme: TextTheme(
-        displayLarge: GoogleFonts.poppins(color: lightText, fontWeight: FontWeight.bold),
-        displayMedium: GoogleFonts.poppins(color: lightText, fontWeight: FontWeight.bold),
-        displaySmall: GoogleFonts.poppins(color: lightText, fontWeight: FontWeight.bold),
-        headlineMedium: GoogleFonts.poppins(color: lightText, fontWeight: FontWeight.w600),
-        titleLarge: GoogleFonts.poppins(color: lightText, fontWeight: FontWeight.w600),
+        displayLarge: GoogleFonts.poppins(
+          color: lightText,
+          fontWeight: FontWeight.bold,
+        ),
+        displayMedium: GoogleFonts.poppins(
+          color: lightText,
+          fontWeight: FontWeight.bold,
+        ),
+        displaySmall: GoogleFonts.poppins(
+          color: lightText,
+          fontWeight: FontWeight.bold,
+        ),
+        headlineMedium: GoogleFonts.poppins(
+          color: lightText,
+          fontWeight: FontWeight.w600,
+        ),
+        titleLarge: GoogleFonts.poppins(
+          color: lightText,
+          fontWeight: FontWeight.w600,
+        ),
         bodyLarge: GoogleFonts.poppins(color: lightText),
         bodyMedium: GoogleFonts.poppins(color: lightText),
-        labelLarge: GoogleFonts.poppins(color: lightText, fontWeight: FontWeight.w500),
+        labelLarge: GoogleFonts.poppins(
+          color: lightText,
+          fontWeight: FontWeight.w500,
+        ),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -113,7 +131,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: const Color(0xFFF5F5F5),
-      
+
       colorScheme: ColorScheme.light(
         primary: accentGreen,
         secondary: accentGreen,
@@ -135,14 +153,32 @@ class AppTheme {
       ),
 
       textTheme: TextTheme(
-        displayLarge: GoogleFonts.poppins(color: Colors.black, fontWeight: FontWeight.bold),
-        displayMedium: GoogleFonts.poppins(color: Colors.black, fontWeight: FontWeight.bold),
-        displaySmall: GoogleFonts.poppins(color: Colors.black, fontWeight: FontWeight.bold),
-        headlineMedium: GoogleFonts.poppins(color: Colors.black, fontWeight: FontWeight.w600),
-        titleLarge: GoogleFonts.poppins(color: Colors.black, fontWeight: FontWeight.w600),
+        displayLarge: GoogleFonts.poppins(
+          color: Colors.black,
+          fontWeight: FontWeight.bold,
+        ),
+        displayMedium: GoogleFonts.poppins(
+          color: Colors.black,
+          fontWeight: FontWeight.bold,
+        ),
+        displaySmall: GoogleFonts.poppins(
+          color: Colors.black,
+          fontWeight: FontWeight.bold,
+        ),
+        headlineMedium: GoogleFonts.poppins(
+          color: Colors.black,
+          fontWeight: FontWeight.w600,
+        ),
+        titleLarge: GoogleFonts.poppins(
+          color: Colors.black,
+          fontWeight: FontWeight.w600,
+        ),
         bodyLarge: GoogleFonts.poppins(color: Colors.black),
         bodyMedium: GoogleFonts.poppins(color: Colors.black),
-        labelLarge: GoogleFonts.poppins(color: Colors.black, fontWeight: FontWeight.w500),
+        labelLarge: GoogleFonts.poppins(
+          color: Colors.black,
+          fontWeight: FontWeight.w500,
+        ),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(

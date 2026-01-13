@@ -14,15 +14,17 @@ class StorageService {
       final String id = const Uuid().v4();
       final String extension = isVideo ? 'mp4' : 'jpg';
       final String folder = isVideo ? 'videos' : 'images';
-      final ref = _storage.ref().child('portfolios/$userId/$folder/$id.$extension');
-      
+      final ref = _storage.ref().child(
+        'portfolios/$userId/$folder/$id.$extension',
+      );
+
       final SettableMetadata metadata = SettableMetadata(
         contentType: isVideo ? 'video/mp4' : 'image/jpeg',
       );
 
       final UploadTask task = ref.putFile(file, metadata);
       final TaskSnapshot snapshot = await task;
-      
+
       final String url = await snapshot.ref.getDownloadURL();
       return url;
     } catch (e) {
